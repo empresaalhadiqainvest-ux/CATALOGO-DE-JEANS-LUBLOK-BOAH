@@ -26,9 +26,11 @@ const MAX_DROPS_SUBTLE = 45;
 export function RainCanvas3D({ mode }: RainCanvas3DProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const modeRef = useRef<RainMode>(mode);
+  const resumeLoopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     modeRef.current = mode;
+    resumeLoopRef.current?.();
   }, [mode]);
 
   useEffect(() => {
@@ -76,15 +78,6 @@ export function RainCanvas3D({ mode }: RainCanvas3DProps) {
         targetPy = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
       }
     };
-
-    const handleReducedMotionChange = (e: MediaQueryListEvent) => {
-      prefersReduced = e.matches;
-    };
-
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-    reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
 
     // Initialize equally spaced 3D corridor portals
     const portals: CorridorPortal[] = Array.from({ length: PORTAL_COUNT }, (_, idx) => ({
@@ -203,7 +196,7 @@ export function RainCanvas3D({ mode }: RainCanvas3DProps) {
       ctx.lineTo(vpX + corridorHalfW, 0);
       ctx.stroke();
 
-      // 4. Advance and Render 3D Corridor Light & Glass Portals (Sorted Far -> Near)
+      // 4. Advance and Render 3D Corridor Light & Glass Portals (Sorted Far -> Near in-place)
       if (animateCorridor) {
         for (let i = 0; i < portals.length; i++) {
           portals[i].z -= dt * 0.14 * speedScale;
@@ -213,10 +206,10 @@ export function RainCanvas3D({ mode }: RainCanvas3DProps) {
         }
       }
 
-      const sortedPortals = [...portals].sort((a, b) => b.z - a.z);
+      portals.sort((a, b) => b.z - a.z);
 
-      for (let i = 0; i < sortedPortals.length; i++) {
-        const z = sortedPortals[i].z;
+      for (let i = 0; i < portals.length; i++) {
+        const z = portals[i].z;
         const t = 1 - z; // 0 = far horizon, 1 = near foreground
         const persp = Math.pow(t, 1.35);
 
@@ -286,6 +279,7 @@ export function RainCanvas3D({ mode }: RainCanvas3DProps) {
     };
 
     const renderFrame = (now: number) => {
+      rafId = 0;
       const rawDt = (now - lastTime) / 1000;
       lastTime = now;
       const dt = Math.min(rawDt, 0.05);
@@ -300,7 +294,7 @@ export function RainCanvas3D({ mode }: RainCanvas3DProps) {
       const vpX = width * 0.5 - currentPx * 36;
       const vpY = height * 0.42 - currentPy * 18;
 
-      const isAnimated = activeMode !== 'paused';
+      const isAnimated = activeMode !== 'paused' && !document.hidden;
       const speedScale = activeMode === 'subtle' ? 0.6 : 1.0;
 
       // Render 3D Runway Corridor & Light Pillars
@@ -361,16 +355,56 @@ export function RainCanvas3D({ mode }: RainCanvas3DProps) {
         }
       }
 
+      if (isAnimated) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const startOrRedraw = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = performance.now();
       rafId = requestAnimationFrame(renderFrame);
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    resumeLoopRef.current = startOrRedraw;
+
+    const handleResize = () => {
+      resize();
+      startOrRedraw();
+    };
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        startOrRedraw();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const handleReducedMotionChange = (e: MediaQueryListEvent) => {
+      prefersReduced = e.matches;
+      startOrRedraw();
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+
+    startOrRedraw();
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      resumeLoopRef.current = null;
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('deviceorientation', handleOrientation);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
     };
   }, []);

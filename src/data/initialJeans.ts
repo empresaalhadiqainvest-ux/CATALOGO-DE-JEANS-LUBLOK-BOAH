@@ -11,7 +11,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 42,
     description:
       'Denim rígido 100% algodón de 12 oz con tiro alto estructurado, pinzas suaves en cintura y caída relajada al tobillo. Acabado lavado a la piedra con costuras contraste plata.',
-    imageUrl: '/src/assets/images/jean_mom_vintage_1797078327563.jpg',
+    imageUrl: './src/assets/images/jean_mom_vintage_1797078327563.jpg',
     status: 'available',
     createdAt: '2026-11-18T10:00:00.000Z',
   },
@@ -25,7 +25,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 48,
     description:
       'Silueta amplia de pierna continua que estiliza la figura desde la cintura alta hasta el ruedo desflecado sutil. Tejido twill premium de caída fluida y bolsillos sastre.',
-    imageUrl: '/src/assets/images/jean_wide_leg_1797078327510.jpg',
+    imageUrl: './src/assets/images/jean_wide_leg_1797078327510.jpg',
     status: 'available',
     createdAt: '2026-11-20T12:30:00.000Z',
   },
@@ -39,7 +39,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 44,
     description:
       'Diseño anatómico con costuras en V efecto realce posterior y denim elástico de alta recuperación (98% algodón, 2% elastano) que mantiene la firmeza durante todo el día.',
-    imageUrl: '/src/assets/images/jean_skinny_pushup_1797078325736.jpg',
+    imageUrl: './src/assets/images/jean_skinny_pushup_1797078325736.jpg',
     status: 'available',
     createdAt: '2026-11-24T09:15:00.000Z',
   },
@@ -53,7 +53,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 52,
     description:
       'Corte recto holgado con bolsillos cargo tridimensionales de solapa limpia, pespuntes reforzados y herrajes metálicos en níquel cepillado.',
-    imageUrl: '/src/assets/images/jean_cargo_denim_1797078327677.jpg',
+    imageUrl: './src/assets/images/jean_cargo_denim_1797078327677.jpg',
     status: 'available',
     createdAt: '2026-12-01T14:40:00.000Z',
   },
@@ -67,7 +67,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 46,
     description:
       'Tiro ultra alto ceñido en cadera y muslo con apertura acampanada progresiva desde la rodilla. Bigotes artesanales suaves para un porte elegante con botines o tacón.',
-    imageUrl: '/src/assets/images/jean_flare_retro_1797078327562.jpg',
+    imageUrl: './src/assets/images/jean_flare_retro_1797078327562.jpg',
     status: 'available',
     createdAt: '2026-12-04T16:10:00.000Z',
   },
@@ -81,7 +81,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 45,
     description:
       'Corte recto clásico atemporal en sarga negra con lavado mineral suave, botón metálico plateado y ajuste impecable en cintura media-alta.',
-    imageUrl: '/src/assets/images/jean_straight_noir_1797078328121.jpg',
+    imageUrl: './src/assets/images/jean_straight_noir_1797078328121.jpg',
     status: 'available',
     createdAt: '2026-12-08T11:20:00.000Z',
   },
@@ -95,7 +95,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 49,
     description:
       'Cápsula anterior de tiro alto en sarga pesada con lavado tormenta y costura invisible. Disponible para reactivación o retiro definitivo desde administración.',
-    imageUrl: '/src/assets/images/jean_wide_leg_1797078327510.jpg',
+    imageUrl: './src/assets/images/jean_wide_leg_1797078327510.jpg',
     status: 'sold_out',
     createdAt: '2026-10-15T10:00:00.000Z',
   },
@@ -109,7 +109,7 @@ export const INITIAL_JEANS: JeanProduct[] = [
     price: 40,
     description:
       'Modelo de temporada previa con acabado celeste lavado ácido y bota ligeramente doblada. Marcado como agotado en inventario.',
-    imageUrl: '/src/assets/images/jean_mom_vintage_1797078327563.jpg',
+    imageUrl: './src/assets/images/jean_mom_vintage_1797078327563.jpg',
     status: 'sold_out',
     createdAt: '2026-10-08T08:45:00.000Z',
   },

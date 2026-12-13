@@ -47,13 +47,14 @@ export function Navbar({
           className="group flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 rounded-xl px-1"
         >
           <img
-            src="/assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg"
+            src="./assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg"
             alt="Logo Lublok Boah .C.A."
             className="h-10 w-10 rounded-xl border border-cyan-400/40 object-cover shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)] transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
           <div className="flex items-baseline gap-2.5">
-            <span className="font-display text-xl font-semibold tracking-wide text-white sm:text-2xl">
-              Lublok Boah .C.A.
+            <span className="font-display text-xl font-bold tracking-[0.08em] sm:text-2xl">
+              <span className="corporate-wordmark">LUBLÓK BOAH</span>{' '}
+              <span className="font-semibold text-cyan-200/90">.C.A.</span>
             </span>
             <span className="hidden text-xs text-cyan-400/60 sm:inline" aria-hidden="true">
               ·

@@ -1,18 +1,46 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AdminModal } from './components/AdminModal';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { CatalogSection } from './components/CatalogSection';
-import { FashionHookModal } from './components/FashionHookModal';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { LocationSection } from './components/LocationSection';
 import { Navbar } from './components/Navbar';
-import { ProductDetailModal } from './components/ProductDetailModal';
 import { RainCanvas3D } from './components/RainCanvas3D';
 import { INITIAL_JEANS } from './data/initialJeans';
 import { DenimFit, JeanProduct, RainMode } from './types/denim';
 
+const AdminModal = lazy(() =>
+  import('./components/AdminModal').then((m) => ({ default: m.AdminModal }))
+);
+const ProductDetailModal = lazy(() =>
+  import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
+);
+const FashionHookModal = lazy(() =>
+  import('./components/FashionHookModal').then((m) => ({ default: m.FashionHookModal }))
+);
+
 const STORAGE_KEY = 'lublok_boah_jeans_inventory_v1';
 const AUTH_SESSION_KEY = 'lublok_boah_admin_session_v1';
+
+function isValidJeanProduct(item: unknown): item is JeanProduct {
+  if (!item || typeof item !== 'object') return false;
+  const candidate = item as Partial<JeanProduct>;
+  return (
+    typeof candidate.id === 'string' &&
+    typeof candidate.name === 'string' &&
+    typeof candidate.fit === 'string' &&
+    typeof candidate.price === 'number' &&
+    Number.isFinite(candidate.price) &&
+    Array.isArray(candidate.sizes) &&
+    (candidate.status === 'available' || candidate.status === 'sold_out')
+  );
+}
+
+function normalizeImagePath(imageUrl: string): string {
+  if (imageUrl.startsWith('/src/assets/')) {
+    return `.${imageUrl}`;
+  }
+  return imageUrl;
+}
 
 function loadInitialJeans(): JeanProduct[] {
   try {
@@ -20,7 +48,11 @@ function loadInitialJeans(): JeanProduct[] {
     if (!raw) return INITIAL_JEANS;
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return parsed;
+      const sanitized = parsed.filter(isValidJeanProduct).map((item) => ({
+        ...item,
+        imageUrl: normalizeImagePath(item.imageUrl ?? ''),
+      }));
+      return sanitized.length > 0 ? sanitized : INITIAL_JEANS;
     }
     return INITIAL_JEANS;
   } catch {
@@ -90,19 +122,19 @@ export default function App() {
     );
   }, [publicAvailableJeans]);
 
-  const handleCycleRainMode = () => {
+  const handleCycleRainMode = useCallback(() => {
     setRainMode((prev) => {
       if (prev === 'normal') return 'subtle';
       if (prev === 'subtle') return 'paused';
       return 'normal';
     });
-  };
+  }, []);
 
-  const handleResetFilters = () => {
+  const handleResetFilters = useCallback(() => {
     setSearchQuery('');
     setSelectedFit('Todos');
     setSelectedSize('Todas');
-  };
+  }, []);
 
   const handleAuthenticate = () => {
     setIsAdminAuthenticated(true);
@@ -220,35 +252,37 @@ export default function App() {
       {/* Footer with Developer & Fiscal Details */}
       <Footer />
 
-      {/* Quick Detail Glassy Modal */}
-      <ProductDetailModal jean={activeJean} onClose={() => setActiveJean(null)} />
+      <Suspense fallback={null}>
+        {/* Quick Detail Glassy Modal */}
+        <ProductDetailModal jean={activeJean} onClose={() => setActiveJean(null)} />
 
-      {/* Interactive Fashion Hook & Style Silhouette Modal */}
-      <FashionHookModal
-        isOpen={isFashionHookOpen}
-        onClose={() => setIsFashionHookOpen(false)}
-        availableJeans={publicAvailableJeans}
-        onApplyFitFilter={(fit) => {
-          setSelectedFit(fit);
-          setSelectedSize('Todas');
-        }}
-        onSelectJean={setActiveJean}
-      />
+        {/* Interactive Fashion Hook & Style Silhouette Modal */}
+        <FashionHookModal
+          isOpen={isFashionHookOpen}
+          onClose={() => setIsFashionHookOpen(false)}
+          availableJeans={publicAvailableJeans}
+          onApplyFitFilter={(fit) => {
+            setSelectedFit(fit);
+            setSelectedSize('Todas');
+          }}
+          onSelectJean={setActiveJean}
+        />
 
-      {/* Protected Admin Modal */}
-      <AdminModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-        isAuthenticated={isAdminAuthenticated}
-        onAuthenticate={handleAuthenticate}
-        onLogout={handleLogout}
-        jeans={jeans}
-        onToggleStatus={handleToggleStatus}
-        onDeleteProduct={handleDeleteProduct}
-        onClearAllSoldOut={handleClearAllSoldOut}
-        onAddProduct={handleAddProduct}
-        onResetCatalog={handleResetCatalog}
-      />
+        {/* Protected Admin Modal */}
+        <AdminModal
+          isOpen={isAdminOpen}
+          onClose={() => setIsAdminOpen(false)}
+          isAuthenticated={isAdminAuthenticated}
+          onAuthenticate={handleAuthenticate}
+          onLogout={handleLogout}
+          jeans={jeans}
+          onToggleStatus={handleToggleStatus}
+          onDeleteProduct={handleDeleteProduct}
+          onClearAllSoldOut={handleClearAllSoldOut}
+          onAddProduct={handleAddProduct}
+          onResetCatalog={handleResetCatalog}
+        />
+      </Suspense>
     </div>
   );
 }

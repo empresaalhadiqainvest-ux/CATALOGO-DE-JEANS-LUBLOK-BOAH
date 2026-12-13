@@ -2,14 +2,14 @@
   "name": "Lublok Boah .C.A. — Catálogo de Jeans para Dama",
   "short_name": "Lublok Boah",
   "description": "Catálogo digital de jeans y prendas de denim para dama de Lublok Boah .C.A. (RIF J-501179077).",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#020612",
   "theme_color": "#020612",
   "lang": "es",
   "icons": [
     {
-      "src": "/assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg",
+      "src": "./assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"

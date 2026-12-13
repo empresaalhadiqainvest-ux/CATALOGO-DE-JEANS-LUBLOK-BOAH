@@ -4,15 +4,23 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 py-9 text-center sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-3">
           <img
-            src="/assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg"
+            src="./assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg"
             alt="Logo Lublok Boah .C.A."
             className="h-14 w-14 rounded-xl border border-cyan-400/40 object-cover shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)] shrink-0"
           />
           <div>
-            <p className="font-display text-xl font-semibold tracking-wide text-white">
-              Lublok Boah .C.A.
+            <p className="font-display text-2xl font-bold tracking-[0.12em]">
+              <span className="corporate-wordmark">LUBLÓK BOAH</span>{' '}
+              <span className="font-semibold text-cyan-200/95">.C.A.</span>
             </p>
-            <p className="mt-0.5 text-xs text-slate-300">
+            <div className="mx-auto mt-1.5 flex max-w-xs items-center justify-center gap-2.5">
+              <span className="corporate-rule-left flex-1" aria-hidden="true" />
+              <span className="corporate-subline text-[10px] font-semibold text-amber-200/90 whitespace-nowrap">
+                Denim Jeans
+              </span>
+              <span className="corporate-rule-right flex-1" aria-hidden="true" />
+            </div>
+            <p className="mt-2 text-xs tracking-wide text-slate-300">
               RIF: <span className="font-mono-tabular text-cyan-200/95">J-501179077</span> · Moda y
               Denim Femenino · Calle la Providencia
             </p>

@@ -37,6 +37,36 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Corporate Lettering & Metallic Wordmark System */
+.corporate-wordmark {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f1f5f9 42%,
+    #bae6fd 72%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(34, 211, 238, 0.22));
+}
+
+.corporate-subline {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.corporate-rule-left {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.65) 60%, rgba(34, 211, 238, 0.7) 100%);
+}
+
+.corporate-rule-right {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.7) 0%, rgba(251, 191, 36, 0.65) 40%, transparent 100%);
+}
+
 /* Optimized 3D Crystal Glassware Material System */
 .glassy-surface {
   background: linear-gradient(

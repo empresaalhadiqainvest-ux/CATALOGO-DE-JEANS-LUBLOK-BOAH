@@ -28,27 +28,45 @@ export function HeroSection({
           className="pointer-events-none absolute -bottom-24 right-1/4 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"
         />
 
-        {/* Centered Brand Logo & Company Data */}
+        {/* Centered Corporate Brand Emblem, Lettering & Company Data */}
         <div className="relative mb-8 flex flex-col items-center border-b border-cyan-400/20 pb-7 text-center">
           <img
-            src="/assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg"
+            src="./assets/aistudio/Gemini_Generated_Image_djmlf8djmlf8djml_6d0b370d.jpeg"
             alt="Emblema oficial Lublok Boah .C.A. Denim Jeans"
             className="h-20 w-20 rounded-2xl border border-cyan-400/45 object-cover shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] sm:h-24 sm:w-24"
           />
-          <p className="font-display mt-3.5 text-2xl font-semibold tracking-wide text-white sm:text-3xl">
-            Lublok Boah .C.A.
-          </p>
-          <p className="mt-1 text-xs font-medium tracking-widest text-cyan-300 sm:text-sm">
-            RIF J-501179077 · Denim Jeans · Fabricantes al Mayor
-          </p>
-          <p className="mt-1 text-xs text-slate-300">
-            Colección Femenina · Calle la Providencia · Tlf:{' '}
-            <a
-              href="tel:04220273766"
-              className="font-mono-tabular text-cyan-200 transition-colors hover:text-white"
-            >
-              0422-0273766
-            </a>
+
+          <div className="mt-4 flex flex-col items-center">
+            <h2 className="font-display text-3xl font-bold tracking-[0.12em] sm:text-4xl lg:text-[2.65rem]">
+              <span className="corporate-wordmark">LUBLÓK BOAH</span>{' '}
+              <span className="font-semibold tracking-[0.16em] text-cyan-200/95">.C.A.</span>
+            </h2>
+
+            <div className="mt-2.5 flex w-full max-w-md items-center justify-center gap-3">
+              <span className="corporate-rule-left flex-1" aria-hidden="true" />
+              <span className="corporate-subline text-[11px] font-semibold text-amber-200/95 sm:text-xs whitespace-nowrap">
+                Denim Jeans · Fabricantes al Mayor
+              </span>
+              <span className="corporate-rule-right flex-1" aria-hidden="true" />
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs font-medium tracking-[0.08em] text-cyan-200/90 sm:text-[13px]">
+            <span className="font-mono-tabular">RIF J-501179077</span>
+            <span className="mx-2 text-cyan-400/50" aria-hidden="true">·</span>
+            <span>Colección Femenina</span>
+            <span className="mx-2 text-cyan-400/50" aria-hidden="true">·</span>
+            <span>Calle la Providencia</span>
+            <span className="mx-2 text-cyan-400/50" aria-hidden="true">·</span>
+            <span>
+              Tlf:{' '}
+              <a
+                href="tel:04220273766"
+                className="font-mono-tabular text-white transition-colors hover:text-cyan-200"
+              >
+                0422-0273766
+              </a>
+            </span>
           </p>
         </div>
 
