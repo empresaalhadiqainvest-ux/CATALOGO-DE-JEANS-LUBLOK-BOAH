@@ -1,0 +1,6 @@
+{
+  "name": "Lublok Boah .C.A.",
+  "description": "Catálogo digital de jeans y prendas de denim para dama de Lublok Boah .C.A. (RIF J-501179077) con estética Glassy v3 y panel de gestión de inventario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
