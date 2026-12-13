@@ -1,8 +1,8 @@
-name: Despliegue en GitHub Pages
+name: Despliegue en GitHub Pages (Vite + React)
 
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'master']
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Instalar dependencias
         run: |
           if [ -f package-lock.json ]; then
@@ -42,7 +45,7 @@ jobs:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
         run: npm run build
 
-      - name: Subir artefacto estático
+      - name: Subir artefacto compilado (dist)
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
@@ -56,4 +59,4 @@ jobs:
     steps:
       - name: Publicar en GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
