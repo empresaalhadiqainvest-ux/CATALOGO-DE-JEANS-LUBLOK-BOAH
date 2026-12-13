@@ -1,4 +1,4 @@
-import { CloudRain, CloudDrizzle, Pause, Search, ShieldCheck, X } from 'lucide-react';
+import { Pause, Search, ShieldCheck, Sparkles, SunMedium, X } from 'lucide-react';
 import { RainMode } from '../types/denim';
 
 interface NavbarProps {
@@ -18,20 +18,20 @@ export function Navbar({
   onOpenAdmin,
   isAdminAuthenticated,
 }: NavbarProps) {
-  const rainConfig: Record<RainMode, { label: string; title: string; Icon: typeof CloudRain }> = {
+  const rainConfig: Record<RainMode, { label: string; title: string; Icon: typeof Sparkles }> = {
     normal: {
-      label: 'Lluvia 3D',
-      title: 'Efecto 3D activo — clic para cambiar a modo suave',
-      Icon: CloudRain,
+      label: 'Pasarela 3D',
+      title: 'Luz de pasarela 3D activa — clic para modo suave',
+      Icon: Sparkles,
     },
     subtle: {
-      label: 'Suave',
-      title: 'Lluvia suave — clic para pausar efecto',
-      Icon: CloudDrizzle,
+      label: 'Luz suave',
+      title: 'Luz de pasarela suave — clic para pausar efecto',
+      Icon: SunMedium,
     },
     paused: {
       label: 'Pausada',
-      title: 'Lluvia pausada — clic para reanudar',
+      title: 'Luz de pasarela pausada — clic para reanudar',
       Icon: Pause,
     },
   };
